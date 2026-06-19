@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit Bimbingan & Kaunseling | SEMASHUR</title>
+    <title>Sistem Maklumat UBK SEMASHUR</title>
     <style>
-        /* Reset & Base Styles */
+        /* Base Style & Theme */
         * {
             margin: 0;
             padding: 0;
@@ -16,265 +16,255 @@
         body {
             background-color: #f4f7f6;
             color: #333;
-            line-height: 1.6;
+            padding: 40px 20px;
         }
 
-        /* Header & Navigation */
-        header {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            color: white;
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .logo h1 {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: #00d2ff;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-        }
-
-        .nav-links li {
-            margin-left: 20px;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-size: 16px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #00d2ff;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: rgba(30, 60, 114, 0.05);
-            padding: 80px 20px;
+        h1 {
             text-align: center;
-            border-bottom: 3px solid #00d2ff;
+            color: #1e3c72;
+            margin-bottom: 30px;
         }
 
-        .hero-content {
-            max-width: 800px;
+        /* Two-Column Layout Container */
+        .main-container {
+            display: flex;
+            max-width: 1100px;
             margin: 0 auto;
+            gap: 30px;
         }
 
-        .hero h2 {
-            font-size: 40px;
+        /* Left Side: List of Data */
+        .left-side {
+            flex: 1.5;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #1e3c72;
+        }
+
+        /* Right Side: Input Form */
+        .right-side {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #00d2ff;
+            height: fit-content;
+        }
+
+        h2 {
+            font-size: 20px;
             color: #1e3c72;
             margin-bottom: 20px;
         }
 
-        .hero p {
-            font-size: 18px;
-            color: #555;
-            margin-bottom: 30px;
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
         }
 
-        .cta-btn {
-            display: inline-block;
-            background: #00d2ff;
-            color: #1e3c72;
-            padding: 12px 30px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: transform 0.3s ease, background 0.3s ease;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            background: #00b4db;
-            color: white;
-        }
-
-        /* Main Services Section */
-        .services {
-            max-width: 1200px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
-
-        .services-title {
-            text-align: center;
-            font-size: 30px;
-            color: #1e3c72;
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .services-title::after {
-            content: '';
+        label {
             display: block;
-            width: 60px;
-            height: 3px;
-            background: #00d2ff;
-            margin: 10px auto 0;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
+        input[type="text"] {
+            width: 100px;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: border-color 0.3s;
         }
 
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            text-align: center;
-            transition: transform 0.3s ease;
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00d2ff;
         }
 
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        button {
+            width: 100%;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
         }
 
-        .card-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-            display: inline-block;
+        button:hover {
+            background: #2a5298;
         }
 
-        .card h3 {
+        /* Data List Styling */
+        .data-list {
+            list-style: none;
+        }
+
+        .data-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-left: 4px solid #00d2ff;
+            margin-bottom: 10px;
+            border-radius: 0 5px 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .data-info strong {
             color: #1e3c72;
-            margin-bottom: 15px;
-            font-size: 20px;
+            display: block;
+            font-size: 16px;
         }
 
-        .card p {
+        .data-info span {
             color: #666;
             font-size: 14px;
         }
 
-        /* Quote Section */
-        .quote-section {
-            background: #1e3c72;
-            color: white;
+        .no-data {
             text-align: center;
-            padding: 60px 20px;
-            font-style: italic;
-        }
-
-        .quote-section blockquote {
-            font-size: 22px;
-            max-width: 800px;
-            margin: 0 auto 15px;
-        }
-
-        /* Footer */
-        footer {
-            background: #111;
             color: #aaa;
-            text-align: center;
+            font-style: italic;
             padding: 20px;
-            font-size: 14px;
         }
 
-        /* Responsive Design */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Breakpoint */
         @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                text-align: center;
-            }
-            .nav-links {
-                margin-top: 15px;
-                padding: 0;
-            }
-            .nav-links li {
-                margin: 0 10px;
-            }
-            .hero h2 {
-                font-size: 30px;
+            .main-container {
+                flex-direction: column-reverse;
             }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="navbar">
-            <div class="logo">
-                <h1>UBK <span>SEMASHUR</span></h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#">Utama</a></li>
-                    <li><a href="#">Profil</a></li>
-                    <li><a href="#">Perkhidmatan</a></li>
-                    <li><a href="#">Hubungi Kami</a></li>
-                </ul>
-            </nav>
+    <h1>Sistem Pendaftaran UBK SEMASHUR</h1>
+
+    <div class="main-container">
+        
+        <div class="left-side">
+            <h2>Senarai Murid Mendaftar</h2>
+            <ul id="list-murid" class="data-list">
+                <li class="no-data">Memuatkan data dari Firestore...</li>
+            </ul>
         </div>
-    </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h2>Pintu Sentiasa Terbuka, Minda Sentiasa Didengar</h2>
-            <p>Selamat Datang ke Laman Rasmi Unit Bimbingan dan Kaunseling Sekolah Menengah Sains Hulu Selangor. Kami sedia membantu dan membimbing anda ke arah kecemerlangan sahsiah, akademik, dan kerjaya.</p>
-            <a href="#" class="cta-btn">Sesi Temujanji</a>
+        <div class="right-side">
+            <h2>Isi Maklumat Murid</h2>
+            <form id="borang-murid">
+                <div class="form-group">
+                    <label for="nama">Nama Penuh</label>
+                    <input type="text" id="nama" placeholder="Contoh: Ahmad Ali" required>
+                </div>
+                <div class="form-group">
+                    <label for="kelas">Kelas</label>
+                    <input type="text" id="kelas" placeholder="Contoh: 5 Sigma" required>
+                </div>
+                <button type="submit" id="btn-hantar">Hantar Maklumat</button>
+            </form>
         </div>
-    </section>
 
-    <section class="services">
-        <h2 class="services-title">Fokus Perkhidmatan Kami</h2>
-        <div class="grid">
-            <div class="card">
-                <div class="card-icon">🌱</div>
-                <h3>Pembangunan Sahsiah</h3>
-                <p>Membentuk karakter, disiplin diri, dan nilai-nilai murni dalam kalangan murid SEMASHUR.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">🧠</div>
-                <h3>Minda Sihat</h3>
-                <p>Menyediakan sokongan emosi, psikologi, dan kesejahteraan mental murid sepanjang persekolahan.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">🚀</div>
-                <h3>Kerjaya & Akademik</h3>
-                <p>Bimbingan pemilihan hala tuju selepas SPM, teknik belajar, dan pengurusan masa yang efektif.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">🤝</div>
-                <h3>Sesi Kaunseling</h3>
-                <p>Sesi bimbingan individu dan kelompok secara profesional dan beretika (Kerahsiaan Terjamin).</p>
-            </div>
-        </div>
-    </section>
+    </div>
 
-    <section class="quote-section">
-        <blockquote>"Kecemerlangan bukanlah satu tindakan, tetapi satu tabiat. Kami di sini untuk menyokong setiap langkah anda."</blockquote>
-        <p>- Unit Bimbingan & Kaunseling SEMASHUR -</p>
-    </section>
+    <script type="module">
+        // Import Firebase modules yang diperlukan dari CDN rasmi v10
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    <footer>
-        <p>&copy; 2026 Unit Bimbingan dan Kaunseling SEMASHUR. Hak Cipta Terpelihara.</p>
-    </footer>
+        // Konfigurasi Firebase milik anda
+        const firebaseConfig = {
+            apiKey: "AIzaSyDiCWGqA_h5-GqyEb49tYnDnRaDt3WKa7w",
+            authDomain: "ubk-semashur.firebaseapp.com",
+            projectId: "ubk-semashur",
+            storageBucket: "ubk-semashur.firebasestorage.app",
+            messagingSenderId: "975781836205",
+            appId: "1:975781836205:web:204e02270e02832e53dd24",
+            measurementId: "G-8ZZZVMXWTH"
+        };
 
+        // Initialize Firebase & Firestore
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Rujukan kepada Koleksi dalam Firestore (Koleksi dinamakan 'senarai_murid')
+        const muridCollectionRef = collection(db, "senarai_murid");
+
+        // ELEMEN DOM HTML
+        const borangMurid = document.getElementById('borang-murid');
+        const inputNama = document.getElementById('nama');
+        const inputKelas = document.getElementById('kelas');
+        const senaraiCetak = document.getElementById('list-murid');
+
+        // 1. FUNGSI UNTUK MENGHANTAR DATA KE FIRESTORE
+        borangMurid.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Elakkan page daripada refresh semasa submit
+
+            const namaMurid = inputNama.value.trim();
+            const kelasMurid = inputKelas.value.trim();
+
+            try {
+                // Tambah dokumen baru ke dalam Firestore
+                await addDoc(muridCollectionRef, {
+                    nama: namaMurid,
+                    kelas: kelasMurid,
+                    timestamp: serverTimestamp() // Untuk susunan mengikut masa dihantar
+                });
+
+                // Reset borang selepas berjaya dihantar
+                borangMurid.reset();
+                alert("Maklumat berjaya dihantar!");
+            } catch (error) {
+                console.error("Ralat ketika menghantar data: ", error);
+                alert("Gagal menghantar data. Sila semak Firestore Rules anda.");
+            }
+        });
+
+        // 2. FUNGSI UNTUK MEMAPARKAN DATA SECARA LIVE (REAL-TIME ON-SNAPSHOT)
+        // Susun data mengikut masa paling baru di atas
+        const q = query(muridCollectionRef, orderBy("timestamp", "desc"));
+
+        onSnapshot(q, (snapshot) => {
+            // Bersihkan senarai lama sebelum papar yang baru
+            senaraiCetak.innerHTML = "";
+
+            if (snapshot.empty) {
+                senaraiCetak.innerHTML = `<li class="no-data">Tiada rekod data dijumpai.</li>`;
+                return;
+            }
+
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                
+                // Cipta elemen senarai HTML
+                const li = document.createElement('li');
+                li.className = 'data-item';
+                
+                li.innerHTML = `
+                    <div class="data-info">
+                        <strong>${data.nama}</strong>
+                        <span>Kelas: ${data.kelas}</span>
+                    </div>
+                `;
+                
+                senaraiCetak.appendChild(li);
+            });
+        });
+    </script>
 </body>
 </html>
